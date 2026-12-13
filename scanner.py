@@ -1,4 +1,3 @@
-cat << 'EOF' > scanner.py
 #!/usr/bin/env python3
 
 import argparse
@@ -130,4 +129,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-EOF
