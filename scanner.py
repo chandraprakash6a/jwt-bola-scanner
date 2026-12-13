@@ -1,9 +1,5 @@
 cat << 'EOF' > scanner.py
 #!/usr/bin/env python3
-"""
-jwt-bola-scanner: Quick CLI script to check REST APIs for common JWT issues
-and basic BOLA / IDOR access control bugs.
-"""
 
 import argparse
 import base64
@@ -80,10 +76,6 @@ def check_alg_none_replay(url: str, token: str, timeout: int = 8) -> Optional[st
 
 
 def check_bola(url: str, token_a: str, token_b: Optional[str], timeout: int = 8) -> List[str]:
-    """
-    Checks if an endpoint owned by User A returns the same response without auth
-    or when called with User B's token.
-    """
     findings = []
     try:
         baseline = requests.get(url, headers={"Authorization": f"Bearer {token_a}"}, timeout=timeout)
@@ -139,4 +131,3 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 EOF
-chmod +x scanner.py
